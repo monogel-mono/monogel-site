@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Monogel (モノグル) | ベーグルと焼き菓子</title>
     <style>
-        /* 全体のシンプルでおしゃれなデザイン設定 */
+        /* 全体の設定 */
         body {
             font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
             margin: 0;
@@ -25,108 +25,210 @@
             margin: 0 auto;
             padding: 40px 20px;
         }
-        h1, h2 {
-            color: #2c4a3e; /* 深いグリーン */
+        h2 {
+            color: #2c4a3e;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        
+        /* ヒーローセクション（トップ画像） */
+        .hero {
+            background-image: url('https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=2072&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            padding: 120px 20px;
             text-align: center;
         }
-        /* 2店舗案内のカードレイアウト */
+        .hero-box {
+            background: rgba(255, 255, 255, 0.9);
+            display: inline-block;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .hero-box h1 {
+            color: #2c4a3e;
+            margin: 0 0 10px 0;
+            font-size: 32px;
+        }
+        .hero-box p {
+            margin: 0;
+            font-weight: bold;
+            color: #555;
+        }
+
+        /* メニューのグリッドレイアウト（3列） */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+        .menu-card {
+            background: #fff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        .menu-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .menu-card h4 {
+            margin: 15px;
+            color: #2c4a3e;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        /* 2店舗案内・カレンダーのグリッド（2列） */
         .shop-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 30px;
-            margin-top: 30px;
-        }
-        @media (max-width: 768px) {
-            .shop-grid { grid-template-columns: 1fr; }
+            margin-bottom: 60px;
         }
         .shop-card {
             background: #fff;
             padding: 24px;
             border-radius: 12px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
         }
-        /* カレンダーエリア */
-        .calendar-section img {
+        .calendar-img-wrapper img {
             max-width: 100%;
             height: auto;
             border-radius: 8px;
-            display: block;
-            margin: 15px auto;
+            margin-top: 15px;
         }
+
         /* お知らせエリア */
         .news-item {
             background: #fff;
-            padding: 15px;
+            padding: 20px;
             margin-bottom: 15px;
             border-radius: 8px;
             border-left: 5px solid #2c4a3e;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
         }
         .news-title { font-weight: bold; font-size: 1.1em; color: #2c4a3e; }
-        /* ONLINE SHOP 追従ボタンの設定 */
+        
+        /* 追従ボタン */
         .fixed-ec-btn {
             position: fixed;
             right: 24px;
             bottom: 24px;
-            width: 148px;
-            height: 48px;
+            width: 160px;
+            height: 52px;
             background-color: #2c4a3e;
             color: #fff;
             text-align: center;
-            line-height: 48px;
+            line-height: 52px;
             text-decoration: none;
             font-weight: bold;
-            border-radius: 24px;
+            border-radius: 26px;
             box-shadow: 0 4px 10px rgba(0,0,0,0.2);
             z-index: 1000;
             transition: transform 0.2s;
         }
         .fixed-ec-btn:hover { transform: scale(1.05); }
+
+        /* スマホ用レスポンシブ設定 */
+        @media (max-width: 768px) {
+            .menu-grid { grid-template-columns: 1fr; }
+            .shop-grid { grid-template-columns: 1fr; }
+            .hero { padding: 80px 20px; }
+        }
     </style>
 </head>
 <body>
 
     <header>
-        <div style="font-size: 24px; font-weight: bold; color: #2c4a3e;">Monogel</div>
+        <div style="font-size: 24px; font-weight: bold; color: #2c4a3e; letter-spacing: 2px;">Monogel</div>
     </header>
 
-    <div class="container">
-        <section style="text-align: center; padding: 40px 0;">
-            <h2>お家の一角でベーグルと焼き菓子を焼いています</h2>
-            <p>国産小麦、きび砂糖、自然塩、天然酵母、水にこだわった安心でおいしいお菓子</p>
-        </section>
+    <section class="hero">
+        <div class="hero-box">
+            <h1>Monogel - モノグル -</h1>
+            <p>お家の一角でベーグルと焼き菓子を焼いています</p>
+            <p style="font-size: 14px; margin-top: 10px;">国産小麦、きび砂糖、自然塩、天然酵母、水にこだわった安心でおいしいお菓子</p>
+        </div>
+    </section>
 
+    <div class="container">
+        
         <section>
-            <h2>店舗情報</h2>
-            <div class="shop-grid">
-                <div class="shop-card">
-                    <h3>Monogel 本店</h3>
-                    <p>住所: 〇〇〇〇</p>
-                    <p>営業時間: 〇〇:〇〇〜</p>
+            <h2>Bagel</h2>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1601000938259-9e92002320b2?q=80&w=2070&auto=format&fit=crop" alt="プレーンベーグル">
+                    <h4>プレーン</h4>
                 </div>
-                <div class="shop-card">
-                    <h3>Monogel Stand</h3>
-                    <p>住所: 駅前〇〇〇〇</p>
-                    <p>営業時間: 〇〇:〇〇〜</p>
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1596450514735-a131b7396656?q=80&w=2080&auto=format&fit=crop" alt="チョコベーグル">
+                    <h4>ダブルチョコ</h4>
+                </div>
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1608235282570-5b565a0b72a9?q=80&w=2070&auto=format&fit=crop" alt="季節のベーグル">
+                    <h4>季節の限定ベーグル</h4>
                 </div>
             </div>
         </section>
 
-        <section class="calendar-section" style="margin-top: 60px;">
-            <h2>営業カレンダー</h2>
+        <section>
+            <h2>Baked sweets</h2>
+            <div class="menu-grid">
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1651817730999-73fbcc40c210?q=80&w=1974&auto=format&fit=crop" alt="カヌレ">
+                    <h4>カヌレ</h4>
+                </div>
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?q=80&w=1965&auto=format&fit=crop" alt="クッキー">
+                    <h4>焼き菓子アソート</h4>
+                </div>
+                <div class="menu-card">
+                    <img src="https://images.unsplash.com/photo-1600326145359-3a4dc92ffec5?q=80&w=2080&auto=format&fit=crop" alt="スコーン">
+                    <h4>酵母スコーン</h4>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Shop Info</h2>
             <div class="shop-grid">
                 <div class="shop-card">
-                    <h3>本店カレンダー</h3>
-                    <div id="honten-cal-container">読み込み中...</div>
+                    <h3 style="color: #2c4a3e;">Monogel 本店</h3>
+                    <p>📍 住所: 〇〇県〇〇市〇〇</p>
+                    <p>🕒 営業時間: 〇〇:〇〇〜</p>
+                    <p>🚗 駐車場: あり</p>
                 </div>
                 <div class="shop-card">
-                    <h3>Stand店カレンダー</h3>
+                    <h3 style="color: #2c4a3e;">Monogel Stand</h3>
+                    <p>📍 住所: 駅前〇〇ビル 1F</p>
+                    <p>🕒 営業時間: 〇〇:〇〇〜</p>
+                    <p>🥡 テイクアウト専門</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Calendar</h2>
+            <div class="shop-grid">
+                <div class="shop-card calendar-img-wrapper">
+                    <h3 style="color: #2c4a3e; margin-bottom: 5px;">本店</h3>
+                    <div id="honten-cal-container">読み込み中...</div>
+                </div>
+                <div class="shop-card calendar-img-wrapper">
+                    <h3 style="color: #2c4a3e; margin-bottom: 5px;">Stand店</h3>
                     <div id="stand-cal-container">読み込み中...</div>
                 </div>
             </div>
         </section>
 
-        <section style="margin-top: 60px;">
-            <h2>お知らせ / News</h2>
+        <section>
+            <h2>News</h2>
             <div id="news-container">お知らせを読み込み中...</div>
         </section>
     </div>
@@ -134,11 +236,9 @@
     <a href="https://あなたのオンラインショップのURL.com" class="fixed-ec-btn" target="_blank">ONLINE SHOP</a>
 
     <script>
-        // 【重要】ここにあなたのお店の情報を入れます
         const SERVICE_DOMAIN = "monogel-8143"; 
         const API_KEY = "lK9atI13iblwUeY2GcKZij7qMtOvhoPN7YTV";
 
-        // 1. 店舗情報（カレンダー画像）を取得して表示
         fetch(`https://${SERVICE_DOMAIN}.microcms.io/api/v1/shop`, {
             headers: { "X-MICROCMS-API-KEY": API_KEY }
         })
@@ -156,14 +256,13 @@
             }
         });
 
-        // 2. お知らせ（News）を取得して表示
         fetch(`https://${SERVICE_DOMAIN}.microcms.io/api/v1/news`, {
             headers: { "X-MICROCMS-API-KEY": API_KEY }
         })
         .then(res => res.json())
         .then(data => {
             const container = document.getElementById('news-container');
-            container.innerHTML = ''; // 読み込み中を消す
+            container.innerHTML = ''; 
             if(data.contents && data.contents.length > 0) {
                 data.contents.forEach(item => {
                     const html = `
