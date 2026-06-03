@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monogel (モノグル) | ベーグルと焼き菓子</title>
+    <style>
+        /* 全体のシンプルでおしゃれなデザイン設定 */
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #faf8f5;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #ffffff;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        h1, h2 {
+            color: #2c4a3e; /* 深いグリーン */
+            text-align: center;
+        }
+        /* 2店舗案内のカードレイアウト */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        @media (max-width: 768px) {
+            .shop-grid { grid-template-columns: 1fr; }
+        }
+        .shop-card {
+            background: #fff;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+        /* カレンダーエリア */
+        .calendar-section img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            margin: 15px auto;
+        }
+        /* お知らせエリア */
+        .news-item {
+            background: #fff;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border-left: 5px solid #2c4a3e;
+        }
+        .news-title { font-weight: bold; font-size: 1.1em; color: #2c4a3e; }
+        /* ONLINE SHOP 追従ボタンの設定 */
+        .fixed-ec-btn {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            width: 148px;
+            height: 48px;
+            background-color: #2c4a3e;
+            color: #fff;
+            text-align: center;
+            line-height: 48px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 24px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: transform 0.2s;
+        }
+        .fixed-ec-btn:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div style="font-size: 24px; font-weight: bold; color: #2c4a3e;">Monogel</div>
+    </header>
+
+    <div class="container">
+        <section style="text-align: center; padding: 40px 0;">
+            <h2>お家の一角でベーグルと焼き菓子を焼いています</h2>
+            <p>国産小麦、きび砂糖、自然塩、天然酵母、水にこだわった安心でおいしいお菓子</p>
+        </section>
+
+        <section>
+            <h2>店舗情報</h2>
+            <div class="shop-grid">
+                <div class="shop-card">
+                    <h3>Monogel 本店</h3>
+                    <p>住所: 〇〇〇〇</p>
+                    <p>営業時間: 〇〇:〇〇〜</p>
+                </div>
+                <div class="shop-card">
+                    <h3>Monogel Stand</h3>
+                    <p>住所: 駅前〇〇〇〇</p>
+                    <p>営業時間: 〇〇:〇〇〜</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="calendar-section" style="margin-top: 60px;">
+            <h2>営業カレンダー</h2>
+            <div class="shop-grid">
+                <div class="shop-card">
+                    <h3>本店カレンダー</h3>
+                    <div id="honten-cal-container">読み込み中...</div>
+                </div>
+                <div class="shop-card">
+                    <h3>Stand店カレンダー</h3>
+                    <div id="stand-cal-container">読み込み中...</div>
+                </div>
+            </div>
+        </section>
+
+        <section style="margin-top: 60px;">
+            <h2>お知らせ / News</h2>
+            <div id="news-container">お知らせを読み込み中...</div>
+        </section>
+    </div>
+
+    <a href="https://あなたのオンラインショップのURL.com" class="fixed-ec-btn" target="_blank">ONLINE SHOP</a>
+
+    <script>
+        // 【重要】ここにあなたのお店の情報を入れます
+        const SERVICE_DOMAIN = "monogel-8143"; 
+        const API_KEY = "lK9atI13iblwUeY2GcKZij7qMtOvhoPN7YTV";
+
+        // 1. 店舗情報（カレンダー画像）を取得して表示
+        fetch(`https://${SERVICE_DOMAIN}.microcms.io/api/v1/shop`, {
+            headers: { "X-MICROCMS-API-KEY": API_KEY }
+        })
+        .then(res => res.json())
+        .then(data => {
+            if(data.honten_cal && data.honten_cal.url) {
+                document.getElementById('honten-cal-container').innerHTML = `<img src="${data.honten_cal.url}" alt="本店カレンダー">`;
+            } else {
+                document.getElementById('honten-cal-container').innerText = 'カレンダーの準備中';
+            }
+            if(data.stand_cal && data.stand_cal.url) {
+                document.getElementById('stand-cal-container').innerHTML = `<img src="${data.stand_cal.url}" alt="Stand店カレンダー">`;
+            } else {
+                document.getElementById('stand-cal-container').innerText = 'カレンダーの準備中';
+            }
+        });
+
+        // 2. お知らせ（News）を取得して表示
+        fetch(`https://${SERVICE_DOMAIN}.microcms.io/api/v1/news`, {
+            headers: { "X-MICROCMS-API-KEY": API_KEY }
+        })
+        .then(res => res.json())
+        .then(data => {
+            const container = document.getElementById('news-container');
+            container.innerHTML = ''; // 読み込み中を消す
+            if(data.contents && data.contents.length > 0) {
+                data.contents.forEach(item => {
+                    const html = `
+                        <div class="news-item">
+                            <div class="news-title">${item.title}</div>
+                            <div class="news-content">${item.content}</div>
+                        </div>
+                    `;
+                    container.insertAdjacentHTML('beforeend', html);
+                });
+            } else {
+                container.innerText = '現在お知らせはありません。';
+            }
+        });
+    </script>
+</body>
+</html>
